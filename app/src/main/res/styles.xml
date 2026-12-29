@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Cadence" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/cadence_black</item>
+        <item name="android:statusBarColor">@color/cadence_black</item>
+        <item name="android:navigationBarColor">@color/cadence_nav</item>
+        <item name="colorPrimary">@color/cadence_accent</item>
+        <item name="colorAccent">@color/cadence_accent</item>
+    </style>
+</resources>
