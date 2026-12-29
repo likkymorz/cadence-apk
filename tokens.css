@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Cadence Design Tokens — Solid Apple Music Classic (NO Liquid Glass)
+   Every surface is 100% opaque. Zero backdrop-filter anywhere in this app.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Solid Opaque Surfaces */
+  --bg-canvas: #FFFFFF;
+  --bg-sidebar: #F5F5F7;
+  --bg-topbar: #FBFBFD;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F5F5F7;
+  --bg-surface-hover: #ECECF0;
+  --bg-lcd: #F2F2F5;
+  --bg-active-nav: #E8E8ED;
+  --bg-input: #EFEFF4;
+  --bg-overlay: rgba(0, 0, 0, 0.52);
+
+  /* Crisp 1px Hairline Borders */
+  --border-subtle: #E5E5EA;
+  --border-strong: #D2D2D7;
+
+  /* Typography */
+  --text-primary: #1D1D1F;
+  --text-secondary: #5E5E63;
+  --text-tertiary: #86868B;
+  --text-inverse: #FFFFFF;
+
+  /* Apple Music Signature Accent (Solid) */
+  --accent: #FA243C;
+  --accent-hover: #DC1930;
+  --accent-soft: #FDECEF;
+  --accent-text: #C9142B;
+
+  /* Secondary Semantic Colors (Solid) */
+  --green: #18A34A;
+  --green-soft: #E8F7EE;
+  --amber: #C97A00;
+  --amber-soft: #FFF4E0;
+  --blue: #0066CC;
+  --blue-soft: #E8F2FC;
+
+  /* Elevation (crisp shadows, zero blur-through) */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.22);
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Layout Dimensions */
+  --sidebar-width: 244px;
+  --topbar-height: 58px;
+  --right-panel-width: 348px;
+  --mobile-topbar-height: 54px;
+  --mobile-tabbar-height: 60px;
+  --mobile-mini-height: 60px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Solid Opaque Dark Surfaces (still 0% glass, 0% blur) */
+  --bg-canvas: #111113;
+  --bg-sidebar: #18181B;
+  --bg-topbar: #18181B;
+  --bg-surface: #1C1C20;
+  --bg-surface-alt: #222227;
+  --bg-surface-hover: #2A2A31;
+  --bg-lcd: #232328;
+  --bg-active-nav: #2C2C33;
+  --bg-input: #232329;
+  --bg-overlay: rgba(0, 0, 0, 0.72);
+
+  /* Crisp Dark Hairlines (ultra-subtle — zero harsh white outlines) */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.09);
+
+  /* Typography */
+  --text-primary: #F5F5F7;
+  --text-secondary: #A7A7B0;
+  --text-tertiary: #7A7A85;
+  --text-inverse: #FFFFFF;
+
+  /* Apple Music Accent */
+  --accent: #FF375F;
+  --accent-hover: #FA243C;
+  --accent-soft: #3D1620;
+  --accent-text: #FF6482;
+
+  /* Secondary Semantic Colors */
+  --green: #2CC866;
+  --green-soft: #13311F;
+  --amber: #F5A623;
+  --amber-soft: #3A2A10;
+  --blue: #4EA1FF;
+  --blue-soft: #122844;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.42);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.72);
+
+  color-scheme: dark;
+}
+
+/* Global Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+[tabindex]:focus {
+  outline: none;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(250, 36, 60, 0.45);
+}
+
+img, svg {
+  display: block;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+  background-clip: content-box;
+}
+
+/* Range Input (Crisp Apple Music solid sliders) */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.12s ease;
+}
+input[type="range"].slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+input[type="range"].slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+input[type="range"].slider.slider-accent::-webkit-slider-thumb {
+  background: var(--accent);
+}
+input[type="range"].slider.slider-accent::-moz-range-thumb {
+  background: var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

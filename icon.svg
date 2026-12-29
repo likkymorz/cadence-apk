@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cadence Music">
+  <rect width="512" height="512" rx="112" fill="#FA243C"/>
+  <rect x="132" y="216" width="38" height="104" rx="19" fill="#FFFFFF"/>
+  <rect x="196" y="148" width="38" height="216" rx="19" fill="#FFFFFF"/>
+  <rect x="260" y="184" width="38" height="168" rx="19" fill="#FFFFFF"/>
+  <rect x="324" y="128" width="38" height="256" rx="19" fill="#FFFFFF"/>
+</svg>
