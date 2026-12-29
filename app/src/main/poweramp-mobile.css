@@ -1,0 +1,950 @@
+/* ==========================================================================
+   Cadence Poweramp v3 Mobile Design Layer
+   Faithful to Poweramp v3 aesthetic:
+   - ZERO white outlines or harsh borders anywhere on mobile
+   - Deep dark animated ambient album-cover backdrop (soft drifting/breathing blobs)
+   - Tactile circular dark transport cluster + vertical-bar Waveseek
+   - Color-coded Parametric EQ cards + glowing Bass/Treble rotary dials
+   - Clean borderless Library category list with tinted circular icon badges
+   - Persistent 4-icon bottom bar (Library, Equalizer, Search, Settings)
+   Applied on BOTH native mobile (<= 900px) AND PC Mobile Preview mode.
+   ========================================================================== */
+
+/* Shared Ambient Multi-Blob Backdrop Animation */
+@keyframes paBlobDriftA {
+  0%   { transform: translate3d(-12%, -8%, 0) scale(1.0); }
+  50%  { transform: translate3d(10%, 8%, 0) scale(1.16); }
+  100% { transform: translate3d(-12%, -8%, 0) scale(1.0); }
+}
+@keyframes paBlobDriftB {
+  0%   { transform: translate3d(14%, 6%, 0) scale(1.12); }
+  50%  { transform: translate3d(-10%, -12%, 0) scale(0.96); }
+  100% { transform: translate3d(14%, 6%, 0) scale(1.12); }
+}
+@keyframes paBlobDriftC {
+  0%   { transform: translate3d(0%, 14%, 0) scale(1.04) rotate(0deg); }
+  50%  { transform: translate3d(-6%, -4%, 0) scale(1.18) rotate(18deg); }
+  100% { transform: translate3d(0%, 14%, 0) scale(1.04) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-ambient-blob { animation: none !important; }
+}
+
+/* Poweramp v3 Spring & Slide Animations (60-120Hz compositor-only) */
+@keyframes paSheetSlideUp {
+  0%   { transform: translate3d(0, 100%, 0); opacity: 0.7; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes paSheetPreviewUp {
+  0%   { transform: translate(-50%, calc(-50% + 100%)); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%); opacity: 1; }
+}
+@keyframes paSlideInFromRight {
+  0%   { transform: translate3d(42px, 0, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes paSlideInFromLeft {
+  0%   { transform: translate3d(-42px, 0, 0); opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes paSkipNextOut {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  100% { transform: translate3d(-64px, 0, 0) scale(0.95); opacity: 0; }
+}
+@keyframes paSkipPrevOut {
+  0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  100% { transform: translate3d(64px, 0, 0) scale(0.95); opacity: 0; }
+}
+@keyframes paKnobGlow {
+  0%   { filter: drop-shadow(0 0 0 rgba(56, 189, 248, 0)); }
+  100% { filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75)); }
+}
+@keyframes paViewSlide {
+  0%   { transform: translate3d(20px, 0, 0); opacity: 0.2; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+.pa-view-enter {
+  animation: paViewSlide 0.22s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.pa-skip-next-in {
+  animation: paSlideInFromRight 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.pa-skip-prev-in {
+  animation: paSlideInFromLeft 0.3s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+.pa-skip-next-out {
+  animation: paSkipNextOut 0.16s ease-in both;
+}
+.pa-skip-prev-out {
+  animation: paSkipPrevOut 0.16s ease-in both;
+}
+.pa-knob-unit.is-dragging .pa-knob-ring svg {
+  animation: paKnobGlow 0.15s ease forwards;
+}
+
+/* Mobile-only Poweramp v3 Overrides (pure AMOLED black like the video!) */
+html[data-preview="mobile"] .app-shell,
+html[data-preview="mobile"] .np-sheet {
+  background: #000000;
+  color: #F4F5F8;
+  --bg-canvas: #000000;
+  --bg-topbar: #000000;
+  --bg-surface: #111216;
+  --bg-surface-alt: #181A20;
+  --bg-surface-hover: #21242D;
+  --bg-input: #14161B;
+  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-strong: rgba(255, 255, 255, 0.08);
+  --text-primary: #F4F5F8;
+  --text-secondary: #A6ACBA;
+  --text-tertiary: #6E7485;
+  --accent: #FF375F;
+  --accent-text: #FF6482;
+}
+
+@media (max-width: 900px) {
+  .app-shell,
+  .np-sheet {
+    background: #000000;
+    color: #F4F5F8;
+    --bg-canvas: #000000;
+    --bg-topbar: #000000;
+    --bg-surface: #111216;
+    --bg-surface-alt: #181A20;
+    --bg-surface-hover: #21242D;
+    --bg-input: #14161B;
+    --border-subtle: rgba(255, 255, 255, 0.04);
+    --border-strong: rgba(255, 255, 255, 0.08);
+    --text-primary: #F4F5F8;
+    --text-secondary: #A6ACBA;
+    --text-tertiary: #6E7485;
+    --accent: #FF375F;
+    --accent-text: #FF6482;
+  }
+}
+
+/* Force zero white outlines on mobile cards, panels, mini-player, tab bar, inputs */
+html[data-preview="mobile"] .panel,
+html[data-preview="mobile"] .settings-group,
+html[data-preview="mobile"] .stat-card,
+html[data-preview="mobile"] .episode-card,
+html[data-preview="mobile"] .device-row,
+html[data-preview="mobile"] .media-card-art,
+html[data-preview="mobile"] .quick-pick-art,
+html[data-preview="mobile"] .track-art,
+html[data-preview="mobile"] .detail-art,
+html[data-preview="mobile"] .mobile-topbar,
+html[data-preview="mobile"] .mobile-tabbar,
+html[data-preview="mobile"] .mobile-mini-player,
+html[data-preview="mobile"] .mobile-mini-art,
+html[data-preview="mobile"] .np-artwork-wrap,
+html[data-preview="mobile"] .np-sheet-header,
+html[data-preview="mobile"] .np-bottom-bar,
+html[data-preview="mobile"] .filter-pill,
+html[data-preview="mobile"] .btn-secondary {
+  border: none !important;
+  outline: none !important;
+}
+
+@media (max-width: 900px) {
+  .panel,
+  .settings-group,
+  .stat-card,
+  .episode-card,
+  .device-row,
+  .media-card-art,
+  .quick-pick-art,
+  .track-art,
+  .detail-art,
+  .mobile-topbar,
+  .mobile-tabbar,
+  .mobile-mini-player,
+  .mobile-mini-art,
+  .np-artwork-wrap,
+  .np-sheet-header,
+  .np-bottom-bar,
+  .filter-pill,
+  .btn-secondary {
+    border: none !important;
+    outline: none !important;
+  }
+}
+
+/* 4-Icon Poweramp Bottom Bar WITH Crisp Text Labels Below Icons */
+html[data-preview="mobile"] .mobile-tabbar {
+  grid-template-columns: repeat(4, 1fr) !important;
+  background: #0B0D12 !important;
+  height: 64px;
+  padding: 6px 8px 6px;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.48);
+}
+html[data-preview="mobile"] .mobile-topbar {
+  background: transparent !important;
+  height: 46px;
+  padding: 4px 14px 0;
+}
+html[data-preview="mobile"] .mobile-mini-player {
+  bottom: 70px !important;
+  left: 8px !important;
+  right: 8px !important;
+  height: 56px !important;
+  border-radius: 16px !important;
+  background: #14171E !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56) !important;
+  padding: 0 10px 0 8px !important;
+}
+html[data-preview="mobile"] .mobile-mini-art {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+html[data-preview="mobile"] .mobile-mini-progress {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+html[data-preview="mobile"] .mobile-mini-progress-fill {
+  background: #FFFFFF;
+}
+html[data-preview="mobile"] .mob-tab {
+  color: #858C9E;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 4px 0;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+html[data-preview="mobile"] .mob-tab.is-active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.07);
+}
+html[data-preview="mobile"] .mob-tab span {
+  display: block !important;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .mobile-tabbar {
+    grid-template-columns: repeat(4, 1fr) !important;
+    background: #0B0D12 !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px));
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.48);
+  }
+  .mobile-topbar {
+    background: transparent !important;
+    height: 46px;
+    padding: 4px 14px 0;
+  }
+  .mobile-mini-player {
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 8px !important;
+    right: 8px !important;
+    height: 56px !important;
+    border-radius: 16px !important;
+    background: #14171E !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56) !important;
+    padding: 0 10px 0 8px !important;
+  }
+  .mobile-mini-art {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .mobile-mini-progress {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .mobile-mini-progress-fill {
+    background: #FFFFFF;
+  }
+  .mob-tab {
+    color: #858C9E;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 4px 0;
+    transition: color 0.14s ease, background-color 0.14s ease;
+  }
+  .mob-tab.is-active {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .mob-tab span {
+    display: block !important;
+    line-height: 1;
+  }
+}
+
+/* Pure AMOLED Black Background on Mobile Library & EQ like the video */
+.pa-lib-ambient {
+  position: relative;
+  min-height: 100%;
+}
+html[data-preview="mobile"] .main-column,
+html[data-preview="mobile"] .main-column.is-eq-bg {
+  background: #000000;
+}
+html[data-preview="mobile"] .main-content {
+  padding-bottom: 142px;
+}
+@media (max-width: 900px) {
+  .main-column,
+  .main-column.is-eq-bg {
+    background: #000000;
+  }
+  .main-content {
+    padding-bottom: calc(142px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Active track rounded pill highlight in All Songs (matches video 00:04) */
+html[data-preview="mobile"] .track-row.is-playing {
+  background: #191B21;
+}
+@media (max-width: 900px) {
+  .track-row.is-playing { background: #191B21; }
+}
+
+/* ==========================================================================
+   SCREEN 1: Poweramp v3 Now Playing Sheet + Animated Ambient Backdrop
+   ========================================================================== */
+html[data-preview="mobile"] .np-sheet {
+  top: 50% !important;
+  left: 50% !important;
+  width: 390px !important;
+  height: min(844px, calc(100vh - 76px)) !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 38px !important;
+  border: 8px solid #14151A !important;
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.78) !important;
+  animation: paSheetPreviewUp 0.28s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+@media (max-width: 900px) {
+  .np-sheet {
+    animation: paSheetSlideUp 0.28s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+}
+
+.pa-np-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: #140D1B;
+  color: #F4F5F8;
+}
+
+/* Animated Drifting Album-Cover Ambient Blobs */
+.pa-ambient-layer {
+  position: absolute;
+  inset: -16%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  filter: blur(52px) saturate(1.28);
+  opacity: 0.92;
+  transition: background-color 0.8s ease;
+}
+.pa-ambient-layer.is-paused .pa-ambient-blob {
+  animation-play-state: paused !important;
+}
+.pa-ambient-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  transition: background 0.9s ease;
+}
+.pa-ambient-blob.b1 {
+  width: 78%;
+  height: 58%;
+  top: -8%;
+  left: -14%;
+  opacity: 0.88;
+  animation: paBlobDriftA calc(18s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+.pa-ambient-blob.b2 {
+  width: 74%;
+  height: 54%;
+  top: 18%;
+  right: -18%;
+  opacity: 0.74;
+  animation: paBlobDriftB calc(22s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+.pa-ambient-blob.b3 {
+  width: 82%;
+  height: 52%;
+  bottom: -10%;
+  left: 6%;
+  opacity: 0.56;
+  animation: paBlobDriftC calc(26s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+.pa-ambient-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(16, 12, 24, 0.22) 0%, rgba(16, 14, 24, 0.42) 48%, rgba(8, 8, 13, 0.92) 84%, #07080B 100%);
+}
+
+.pa-np-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px 14px 8px;
+}
+
+.pa-np-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+.pa-np-topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pa-np-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  outline: none;
+}
+.pa-np-icon:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.pa-np-icon.is-active {
+  color: #FF5D7A;
+}
+
+.pa-np-art-wrap {
+  width: 100%;
+  max-width: 332px;
+  aspect-ratio: 1.04 / 1;
+  margin: 6px auto 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.56);
+  flex-shrink: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1), opacity 0.22s ease;
+}
+.pa-np-art-wrap > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pa-np-action-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 10px;
+}
+.pa-np-meta {
+  padding: 0 6px;
+  margin-bottom: 18px;
+}
+.pa-np-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pa-np-sub {
+  font-size: 13.5px;
+  color: rgba(244, 245, 248, 0.78);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Waveseek layered BEHIND the circular transport cluster (exact video layout!) */
+.pa-transport-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0 4px;
+  padding-bottom: 2px;
+  width: 100%;
+}
+.pa-wave-stage {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.pa-waveseek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  padding: 0 2px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+.pa-ws-bar {
+  flex: 1;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.86);
+  transition: background-color 0.1s ease, opacity 0.1s ease;
+  pointer-events: none;
+}
+.pa-ws-bar.is-played {
+  background: rgba(160, 165, 178, 0.34);
+}
+.pa-ws-preview {
+  position: absolute;
+  top: -22px;
+  transform: translateX(-50%);
+  background: #181B22;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+  z-index: 5;
+}
+
+.pa-transport-row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 0;
+  pointer-events: none;
+}
+.pa-transport-row > button {
+  pointer-events: auto;
+}
+.pa-skip10-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(10, 11, 15, 0.72);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pa-circle-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(8, 9, 13, 0.88);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+.pa-circle-btn:active {
+  transform: scale(0.93);
+}
+.pa-circle-btn.is-play {
+  width: 74px;
+  height: 74px;
+  background: #06070A;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+.pa-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+.pa-signal-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 10px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.pa-np-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 58px;
+  align-items: center;
+  flex-shrink: 0;
+  background: rgba(11, 13, 18, 0.92);
+  margin: 0 -14px -8px;
+  padding: 4px 10px 6px;
+}
+.pa-np-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.pa-np-nav-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* 10-Band Vertical Graphic Equalizer (exact video 00:24 style!) */
+.pa-geq-deck {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 4px 10px;
+  background: #08090C;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+.pa-geq-col {
+  flex: 0 0 40px;
+  background: #14161C;
+  border-radius: 14px;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pa-geq-col input[type="range"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 180px;
+  cursor: pointer;
+  accent-color: #D4E137;
+}
+.pa-geq-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+}
+.pa-geq-val {
+  font-size: 9.5px;
+  color: rgba(255, 255, 255, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+.pa-preset-pill-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pa-preset-pill-btn {
+  flex: 1;
+  height: 36px;
+  border-radius: 99px;
+  background: #16181E;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+/* ==========================================================================
+   SCREEN 2: Poweramp v3 Equalizer & DSP View
+   ========================================================================== */
+.pa-eq-screen {
+  padding-top: 2px;
+  color: #F4F5F8;
+}
+.pa-eq-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+.pa-eq-deck {
+  display: grid;
+  grid-template-columns: 44px 1.25fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.pa-eq-preamp-card {
+  background: #14151B;
+  border-radius: 16px;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 280px;
+}
+.pa-eq-band-card {
+  border-radius: 18px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+.pa-eq-band-card.is-red {
+  background: linear-gradient(180deg, #9F1218 0%, #5B0C0E 58%, #22080A 100%);
+}
+.pa-eq-band-card.is-green {
+  background: linear-gradient(180deg, #32660D 0%, #1F3F08 58%, #101A07 100%);
+}
+.pa-eq-chip {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: rgba(0, 0, 0, 0.34);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.pa-eq-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  width: 100%;
+  flex: 1;
+  margin: 8px 0;
+}
+.pa-eq-fader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pa-eq-fader {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 178px;
+  cursor: pointer;
+  accent-color: #C7D92D;
+}
+.pa-eq-val-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rotary Knobs (SVG glowing arcs) */
+.pa-knobs-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pa-knob-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+}
+.pa-knob-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pa-knob-ring.is-lg {
+  width: 78px;
+  height: 78px;
+}
+.pa-knob-cap {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2C303A, #121419);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.pa-knob-dot {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 3px;
+  height: 8px;
+  border-radius: 99px;
+  background: #FFFFFF;
+  transform: translateX(-50%);
+}
+.pa-knob-caption {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live EQ Curve & Bars Strip */
+.pa-curve-strip {
+  background: #101218;
+  border-radius: 14px;
+  padding: 8px 10px;
+  height: 66px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.pa-dsp-status-line {
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.pa-tone-section {
+  display: grid;
+  grid-template-columns: 74px 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  background: #0D0F14;
+  border-radius: 18px;
+  padding: 12px 10px;
+}
+.pa-tone-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pa-tone-pill {
+  height: 30px;
+  border-radius: 99px;
+  background: #181B24;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.pa-tone-pill.is-active {
+  background: #272C3A;
+  color: #FFFFFF;
+}
+.pa-tone-dial-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pa-tone-dial-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================================================
+   SCREEN 3: Poweramp v3 Library Category List
+   ========================================================================== */
+.pa-lib-title {
+  margin: 0 0 14px 4px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+.pa-lib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pa-lib-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+.pa-lib-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.pa-lib-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+.pa-lib-label {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #F4F5F8;
+  flex: 1;
+}
+.pa-lib-count {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.44);
+  font-variant-numeric: tabular-nums;
+}

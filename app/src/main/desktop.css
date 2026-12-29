@@ -1,0 +1,688 @@
+/* ==========================================================================
+   Cadence Desktop Layout — Classic Apple Music PC Shell (100% Solid)
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg-canvas);
+  overflow: hidden;
+}
+
+/* Left Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100%;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 14px 12px 18px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 8px 14px;
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.sidebar-logo-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  font-size: 13px;
+  margin-bottom: 14px;
+  transition: border-color 0.12s ease;
+}
+.sidebar-search-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+}
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+}
+
+.sidebar-section {
+  margin-bottom: 18px;
+}
+.sidebar-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+}
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 33px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+  transition: background-color 0.1s ease;
+}
+.nav-item-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.nav-item-left svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.nav-item-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item:hover {
+  background: var(--bg-surface-hover);
+}
+.nav-item.is-active {
+  background: var(--bg-active-nav);
+  font-weight: 600;
+}
+.nav-item.is-playlist svg {
+  color: var(--text-tertiary);
+}
+.nav-item-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar-plan-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.sidebar-plan-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+.sidebar-plan-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* Main Column */
+.main-column {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+/* Unified Solid Apple Music Top Transport Bar */
+.topbar {
+  height: var(--topbar-height);
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: auto minmax(260px, 500px) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  flex-shrink: 0;
+  z-index: 20;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.transport-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.transport-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+.transport-btn.is-active {
+  color: var(--accent);
+}
+.transport-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: var(--bg-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 4px;
+  transition: transform 0.1s ease, opacity 0.12s ease;
+}
+.transport-play-btn:hover {
+  opacity: 0.88;
+}
+.transport-play-btn:active {
+  transform: scale(0.95);
+}
+
+/* Center Solid Apple Music LCD Widget */
+.lcd-pill {
+  height: 42px;
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
+  background: var(--bg-lcd);
+  border: 1px solid var(--border-subtle);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-width: 0;
+  position: relative;
+}
+.lcd-art {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-right: 1px solid var(--border-subtle);
+}
+.lcd-art > svg {
+  width: 100%;
+  height: 100%;
+}
+.lcd-center {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2px 12px 0;
+  position: relative;
+}
+.lcd-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lcd-text-btn {
+  min-width: 0;
+  text-align: center;
+  flex: 1;
+  cursor: pointer;
+}
+.lcd-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.lcd-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.lcd-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+}
+.lcd-progress-track {
+  width: 100%;
+  height: 3px;
+  background: var(--border-strong);
+  cursor: pointer;
+  position: relative;
+}
+.lcd-progress-track:hover {
+  height: 5px;
+}
+.lcd-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  pointer-events: none;
+}
+.lcd-time-floating {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.lcd-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  flex-shrink: 0;
+}
+
+/* Right Topbar Utilities */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  flex-shrink: 0;
+}
+.volume-control input[type="range"] {
+  width: 62px;
+}
+.topbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-subtle);
+  margin: 0 3px;
+}
+
+/* Stage: Main Content + Optional Right Panel */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.main-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 26px 32px 48px;
+}
+
+.stage:has(.right-panel:not([hidden])) .quick-picks-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stage:has(.right-panel:not([hidden])) .card-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Right Side Panel (Synced Lyrics / Queue / Friend Activity) */
+.right-panel {
+  width: var(--right-panel-width);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.right-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+.right-panel-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-input);
+  padding: 3px;
+  border-radius: var(--radius-sm);
+}
+.rp-tab {
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.rp-tab.is-active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+.right-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+/* Time-Synced Lyrics */
+.lyrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 4px 80px;
+}
+.lyric-line {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-tertiary);
+  text-align: left;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: color 0.16s ease, background-color 0.12s ease;
+}
+.lyric-line:hover {
+  color: var(--text-secondary);
+  background: var(--bg-surface-hover);
+}
+.lyric-line.is-active {
+  color: var(--text-primary);
+}
+.lyric-line.is-past {
+  color: var(--text-secondary);
+  opacity: 0.72;
+}
+.lyric-line.is-karaoke.is-active {
+  color: var(--accent-text);
+}
+
+/* Queue Items */
+.queue-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin: 12px 4px 6px;
+}
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.1s ease;
+}
+.queue-item:hover {
+  background: var(--bg-surface-hover);
+}
+.queue-item.is-current {
+  background: var(--accent-soft);
+}
+.queue-item-art {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.queue-item-art > svg { width: 100%; height: 100%; }
+.queue-item-meta {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.queue-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.queue-item-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.queue-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+/* Friend Activity */
+.friend-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.friend-row:last-child { border-bottom: none; }
+.friend-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.friend-meta {
+  flex: 1;
+  min-width: 0;
+}
+.friend-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.friend-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+.friend-time {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.friend-song {
+  font-size: 12.5px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.friend-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+/* Full-Screen Desktop Lyrics Theater */
+.lyrics-theater {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: #121215;
+  color: #F5F5F7;
+  display: flex;
+  flex-direction: column;
+}
+.theater-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid #26262C;
+}
+.theater-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 48px;
+  align-items: center;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 36px;
+  overflow: hidden;
+}
+.theater-art-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.theater-art {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  margin-bottom: 20px;
+}
+.theater-art > svg { width: 100%; height: 100%; }
+.theater-lyrics-scroll {
+  height: 100%;
+  overflow-y: auto;
+  padding: 40px 12px 120px;
+}
+.theater-lyric-line {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: #5C5C68;
+  margin-bottom: 22px;
+  transition: color 0.16s ease;
+}
+.theater-lyric-line:hover { color: #B4B4C2; }
+.theater-lyric-line.is-active { color: #FFFFFF; }
+.theater-lyric-line.is-karaoke.is-active { color: #FF4D6D; }
+
+/* PC Mobile Preview Banner & Frame */
+.preview-banner {
+  background: #141418;
+  color: #FFFFFF;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #2A2A32;
+  flex-shrink: 0;
+  z-index: 50;
+}
+.preview-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+.preview-banner-label {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.preview-banner-sub {
+  color: #A1A1AA;
+}
+
+/* Hide mobile chrome in default PC mode */
+.mobile-topbar,
+.mobile-mini-player,
+.mobile-tabbar {
+  display: none;
+}
+
+/* Responsive desktop tightening before switching to mobile */
+@media (max-width: 1240px) {
+  .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .quick-picks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .genre-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1080px) {
+  :root { --sidebar-width: 214px; --right-panel-width: 300px; }
+  .topbar { grid-template-columns: auto minmax(240px, 1fr) auto; }
+  .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .main-content { padding: 20px 22px 44px; }
+}
