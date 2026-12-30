@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-preview="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FA243C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cadence" />
+  <meta name="description" content="Cadence — Solid, crisp Apple Music-inspired media player for PC and mobile with full Spotify Premium features." />
+  <title>Cadence — Music for PC &amp; Mobile</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/tokens.css?v=7" />
+  <link rel="stylesheet" href="./css/components.css?v=7" />
+  <link rel="stylesheet" href="./css/desktop.css?v=7" />
+  <link rel="stylesheet" href="./css/mobile.css?v=7" />
+  <link rel="stylesheet" href="./css/poweramp-mobile.css?v=7" />
+</head>
+<body>
+  <!-- Hidden global file input for importing local audio files (.mp3, .wav, .m4a, .flac, .ogg) -->
+  <input id="local-audio-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac" multiple hidden />
+  <input id="wallpaper-input" type="file" accept="image/*" hidden />
+
+  <!-- Preview mode chrome bar (only shown when user toggles PC Mobile-Frame Preview on wide screens) -->
+  <div id="preview-banner" class="preview-banner" hidden>
+    <div class="preview-banner-inner">
+      <span class="preview-banner-label">Mobile Version Preview</span>
+      <span class="preview-banner-sub">iPhone / Android Viewport (390 × 844)</span>
+      <button type="button" class="btn btn-secondary btn-sm" data-action="set-preview" data-value="desktop">
+        Switch to PC View
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Application Shell (switches cleanly between PC desktop layout & Mobile layout) -->
+  <div id="app-shell" class="app-shell">
+    <!-- Desktop Left Sidebar -->
+    <aside id="desktop-sidebar" class="sidebar" aria-label="Main navigation"></aside>
+
+    <!-- Main Column (Top Bar + Scrollable Content + Optional Right Panel) -->
+    <div class="main-column">
+      <!-- Desktop Unified Top Transport Bar (Apple Music style, 100% solid opaque) -->
+      <header id="desktop-topbar" class="topbar" aria-label="Playback controls"></header>
+
+      <!-- Mobile Top Bar -->
+      <header id="mobile-topbar" class="mobile-topbar" aria-label="Mobile header"></header>
+
+      <!-- Free Tier Status Banner (shown only when user switches plan simulator to Free) -->
+      <div id="plan-banner" class="plan-banner" hidden></div>
+
+      <!-- Offline Mode Banner -->
+      <div id="offline-banner" class="offline-banner" hidden></div>
+
+      <!-- Split Stage: Scrollable Main Content + Right Side Panel (Lyrics / Queue / Friends) -->
+      <div class="stage">
+        <main id="main-content" class="main-content" tabindex="-1"></main>
+        <aside id="right-panel" class="right-panel" aria-label="Side panel" hidden></aside>
+      </div>
+    </div>
+
+    <!-- Mobile Persistent Mini-Player + Bottom Tab Bar -->
+    <div id="mobile-mini-player" class="mobile-mini-player" hidden></div>
+    <nav id="mobile-tabbar" class="mobile-tabbar" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Mobile / Full-Screen Now Playing Sheet -->
+  <div id="now-playing-sheet" class="np-sheet" aria-modal="true" role="dialog" aria-label="Now Playing" hidden></div>
+
+  <!-- Desktop Full-Screen Lyrics Theater Overlay -->
+  <div id="lyrics-theater" class="lyrics-theater" aria-modal="true" role="dialog" aria-label="Synced Lyrics Theater" hidden></div>
+
+  <!-- Generic Modal Layer (Playlist Create/Edit, Devices, Jam, Sleep Timer, Share, Add to Playlist, Premium Upsell) -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div id="command-palette" class="command-palette" aria-modal="true" role="dialog" aria-label="Quick search" hidden></div>
+
+  <!-- Drag & Drop Audio Import Overlay -->
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-card">
+      <div class="drop-overlay-icon" id="drop-overlay-icon"></div>
+      <h2>Drop Audio Files to Import</h2>
+      <p>MP3, WAV, M4A, FLAC, OGG &amp; AAC — plays instantly with full 6-band EQ and library saving.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Scripts (classic defer for seamless file:// and http:// compatibility) -->
+  <script src="./js/artwork.js?v=7" defer></script>
+  <script src="./js/data.js?v=7" defer></script>
+  <script src="./js/audio-engine.js?v=7" defer></script>
+  <script src="./js/state.js?v=7" defer></script>
+  <script src="./js/poweramp-mobile.js?v=7" defer></script>
+  <script src="./js/ui-views.js?v=7" defer></script>
+  <script src="./js/ui-chrome.js?v=7" defer></script>
+  <script src="./js/app.js?v=7" defer></script>
+</body>
+</html>
