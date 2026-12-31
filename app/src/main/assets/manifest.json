@@ -1,0 +1,19 @@
+{
+  "name": "Cadence Music",
+  "short_name": "Cadence",
+  "description": "Apple Music-inspired media player for PC and mobile with full Spotify Premium features, Lossless Audio, EQ, synced lyrics, AI DJ, and offline playback.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FA243C",
+  "categories": ["music", "entertainment", "audio"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
